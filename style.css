@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#container {
+  align-items: center;
+  height: fit-content;
+  background-color: hsl(0, 11%, 29%);
+  border-radius: 15px;
+  max-width: 500px;
+  overflow: hidden;
+}
+#display {
+  width: 100%;
+  padding: 20px;
+  font-size: 4.5rem;
+  text-align: left;
+  color: rgb(20, 35, 165);
+  border: none;
+  background-color: hsl(0, 8%, 20%);
+}
+#keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 25px;
+}
+button {
+  width: 100px;
+  height: 95px;
+  border-radius: 18px;
+  border: none;
+  background-color: hsl(0, 16%, 52%);
+  color: rgba(247, 233, 194, 0.938);
+  font-size: 2.6rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background-color: hsl(0, 57%, 21%);
+}
+button:active {
+  background-color: hsl(0, 8%, 50%);
+}
+.history-btn {
+  background-color: hsl(120, 67%, 4%);
+}
+.history-btn:hover {
+  background-color: hsl(120, 82%, 80%);
+}
+.history-btn:active {
+  background-color: hsl(120, 82%, 90%);
+}
+#delKey {
+  background-color: hsl(241, 59%, 38%);
+}
+#delKey:hover {
+  background-color: hsl(283, 21%, 67%);
+}
+#delKey:active {
+  background-color: hsl(9, 100%, 84%);
+}
+.operators {
+  background-color: hsl(41, 42%, 14%);
+}
+.operators:hover {
+  background-color: hsl(290, 60%, 64%);
+}
+.operators:active {
+  background-color: hsl(41, 91%, 65%);
+}
