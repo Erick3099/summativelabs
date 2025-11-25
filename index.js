@@ -1,64 +1,53 @@
 const display = document.getElementById("display");
-
-// Calculation History
 let history = [];
 let historyIndex = -1;
 
-// Show input on display
-const appendToDisplay = (value) => {
-  display.value += value;
-};
+// Function Show user input on the Calculator Display
 
-// Delete last character
-const deleteChar = () => {
+function appendToDisplay(input) {
+  display.value += input;
+}
+
+//Function to delete inputs from the display
+
+function deleteChar() {
   display.value = display.value.slice(0, -1);
-};
+}
 
-// Safe evaluation function (avoids direct eval abuse)
-const evaluateExpression = (expression) => {
+//Function to Evaluate Expressions
+
+function calculate() {
   try {
-    return Function("use strict"; return (${expression}))();
+    let expression = display.value;
+    let result = eval(expression);
+    display.value = result;
+
+    // Adds user expression and result to the declared history array
+
+    history.push(expression + "=" + result);
+
+    historyIndex = history.length;
   } catch {
-    return "Error";
-  }
-};
-
-// Calculate and save to history
-const calculate = () => {
-  const expression = display.value;
-  const result = evaluateExpression(expression);
-
-  if (result === "Error" || result === undefined) {
     display.value = "Error";
-    return;
   }
+}
 
-  display.value = result;
+//Function to display history upon request
 
-  // Add to history in a clean format
-  history.push(${expression} = ${result});
-
-  // Reset index to latest
-  historyIndex = history.length;
-};
-
-// Show previous history item
-const displayHistory = () => {
+function displayHistory() {
   if (history.length === 0) {
     display.value = "No History";
     return;
   }
-
+  //Move the index backward
   historyIndex--;
 
   if (historyIndex < 0) {
     historyIndex = history.length - 1;
   }
-
+  //Display the current history item
   display.value = history[historyIndex];
-};
-
-// Clear entire display
-const clearDisplay = () => {
+}
+function clearDisplay() {
   display.value = "";
-};
+}
